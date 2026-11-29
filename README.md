@@ -15,7 +15,7 @@ AiTM phishing, which steals session cookies and can bypass standard MFA.
 - Map findings to MITRE ATT&CK
 
 ## 🧰 Tech & Tools
-Microsoft Entra ID · KQL · Azure Data Explorer · Microsoft Sentinel · MITRE ATT&CK · Git · Markdown
+Microsoft Entra ID · KQL · Azure Data Explorer · Microsoft Sentinel · Splunk · MITRE ATT&CK · Git · Markdown.
 
 ## 📁 Repository Structure
 
@@ -31,8 +31,12 @@ Microsoft Entra ID · KQL · Azure Data Explorer · Microsoft Sentinel · MITRE 
 - A KQL rule that flags one session used from multiple IPs and countries correctly caught the replayed session in my synthetic test data and ignored normal and failed sign-ins.
 - A second rule that links a risky sign-in to a new MFA registration within an hour catches attacker persistence.
 - Detection has limits: an attacker using a proxy in the victim's own country can avoid the session-reuse rule, which is why prevention (phishing-resistant MFA) matters most.
-- Token protection helps, but Microsoft documents limits on supported platforms and apps, so it is a layer, not a replacement for passkeys.
+- Token protection helps, but Microsoft documents limits on supported platforms and apps, so it is a layer, not a replacement for passkeys
 
+## 🧪 Detection Test Result
+Synthetic-data test of the session reuse rule: only the replayed session is flagged.
+
+![Session reuse detection result](detections/evidence/aitm-session-reuse-result.png)
 ## 🔗 Related Projects
 - [Detection Pipeline Lab 1](https://github.com/sammyboy7800/Detection-Pipeline-lab1):
   Cribl Stream + Splunk pipeline with MITRE ATT&CK-mapped detections for
@@ -51,7 +55,4 @@ LinkedIn: [linkedin.com/in/soragbon](https://www.linkedin.com/in/soragbon) · Em
 ## ⚠️ Disclaimer
 This project is for defensive and educational purposes only.
 Detections were tested on synthetic data only, not against a production environment.
-## 🧪 Detection Test Result
-Synthetic-data test of the session reuse rule: only the replayed session is flagged.
 
-![Session reuse detection result](detections/evidence/aitm-session-reuse-result.png)
