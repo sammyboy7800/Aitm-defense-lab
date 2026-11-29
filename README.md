@@ -40,9 +40,10 @@ Microsoft Entra ID · KQL · Azure Data Explorer · Microsoft Sentinel · MITRE 
   foundation by applying detection engineering to a modern identity attack.
 
 ## 📜 Certifications & Learning
-- [ ] CompTIA Security+
-- [ ] Microsoft SC-200
-- [ ] Certified Information Security Manager (CISM)
+- [X] CompTIA Security+
+- [X] Microsoft SC-200
+- [X] Splunk Certified Power User
+- [X] Certified Information Security Manager (CISM)
 
 ## 📫 Contact
 LinkedIn: [linkedin.com/in/soragbon](https://www.linkedin.com/in/soragbon) · Email: orasam07@gmail.com
@@ -50,3 +51,7 @@ LinkedIn: [linkedin.com/in/soragbon](https://www.linkedin.com/in/soragbon) · Em
 ## ⚠️ Disclaimer
 This project is for defensive and educational purposes only.
 Detections were tested on synthetic data only, not against a production environment.
+## 🧪 Detection Test Result
+Synthetic-data test of the session reuse rule: only the replayed session is flagged.
+
+![Session reuse detection result](detections/evidence/aitm-session-reuse-result.png)
