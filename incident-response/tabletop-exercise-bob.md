@@ -15,7 +15,7 @@
 
 ## 1. Objective
 
-"To test whether the playbook gives enough direction to respond to a realistic AiTM compromise, and to record the gaps found."
+To test whether the playbook gives enough direction to respond to a realistic AiTM compromise, and to record the gaps found.
 
 ---
 
@@ -46,7 +46,7 @@ Analyst reach Bob by phone, and ask him about the time of signing in. He said he
 
 | Question | Answer |
 |----------|--------|
-| Is this a true positive or a false positive? Why? | Yes it is a True positive. Because it waited for 20minute to sign-in with a new MFA and its a risky sign-in |
+| Is this a true positive or a false positive? Why? | Yes it is a True positive. Because it waited for 20 minutes to sign-in with a new MFA and its a risky sign-in |
 | What severity do I assign, and why? | Critical. The playbook's severity guide rates a compromised finance account as Critical, and Bob can approve payments, so a stolen session could lead to financial fraud. The confirmed MFA change alone would be High, so I use the highest applicable level. |
 | What do I record in the timeline first? | 10:00 - high-risk successful sign-in for bob@contoso.test from 192.0.2.99. 10:20 - new MFA method registered from the same IP. 10:25 - alert received from the MFA registration detection; status: investigating. 10:30 - Bob confirmed as finance team member with payment approval authority; severity set to Critical. |
 | Playbook steps used | Phase 1: Detect and triage (triage questions and severity guide) |
@@ -56,9 +56,9 @@ Analyst reach Bob by phone, and ask him about the time of signing in. He said he
 
 | Question | Answer |
 |----------|--------|
-| What are my first three actions, in order? | First i will revoke bob sessions, remove the unknown new MFA method, reset his password and delete the inbox rule and forwarding. |
-| How do I decide whether to block the account? | I will block bob mailbox that is sending any word that contain "invoice" to an external address in his email,and confirm by verifying from him that he click a link from a share document. |
-| Who do I need to tell right away (user, manager, finance)? | I will tell my security manager, to tell finace leadership to stop any payment from those involved until investigation is completed and they will be notified |
+| What are my first three actions, in order? | First i will revoke Bob sessions, remove the unknown new MFA method, reset his password and delete the inbox rule and forwarding. |
+| How do I decide whether to block the account? | I will block Bob mailbox that is sending any word that contain "invoice" to an external address in his email,and confirm by verifying from him that he click a link from a share document. |
+| Who do I need to tell right away (user, manager, finance)? | I will tell my security manager, to tell finance leadership to stop any payment from those involved until investigation is completed and they will be notified |
 | Playbook steps used | Phase 2: Contain (revoke sessions, reset password, remove MFA methods, contact the user by a trusted channel). Notifying the security manager and finance leadership was not covered at the time of the exercise (see Gap 5) |
 | **Gap or unclear point in the playbook** | where do the share link document originated from? |
 
@@ -90,7 +90,7 @@ Analyst reach Bob by phone, and ask him about the time of signing in. He said he
 | What do I tell Bob? What do I tell finance and management? | Educate him on phishing email technique and ways to identify them, tell finance and management that the situation is resolved and train all involved about phishing email technique and ways of identification |
 | Could any fraudulent payments have occurred, and who checks? | verify by asking if any payment has been initiated and approved by Bob, Carol, or Dave, within the time frame and confirm by those who have approval of invoices payment |
 | Playbook steps used | Phase 5: Recover (re-enable only after containment is confirmed, re-enroll with phishing-resistant MFA, monitor for 30 days, notify stakeholders) |
-| **Gap or unclear point in the playbook** | Timeframe of reaching out to find-out from bob and other involved |
+| **Gap or unclear point in the playbook** | Timeframe of reaching out to find-out from Bob and other involved |
 
 ### Phase 6: Lessons learned
 
