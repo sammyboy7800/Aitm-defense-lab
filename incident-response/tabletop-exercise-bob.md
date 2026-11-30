@@ -108,13 +108,13 @@ Weaknesses found in the playbook, with the specific change made or planned.
 
 | # | Gap found | Severity | Where it is fixed | Fix applied? |
 |---|-----------|----------|-------------------|--------------|
-| 1 | No step to count how many users received or clicked the phishing link | High | Playbook, Phase 3: new "Count who received and who clicked" steps | â˜ |
-| 2 | No step to trace where the phishing link originated | Medium | Playbook, Phase 3: new "Trace where the link came from" steps | â˜ |
-| 3 | Playbook assumes tools (message trace, real-time protection, log retention) that may not exist | Medium | Playbook: new "Prerequisites: confirm before an incident" table with fallbacks | â˜ |
-| 4 | No target times for contacting the user and the other affected people | Medium | Playbook: new "Target response times" table | â˜ |
-| 5 | No step to notify the security manager and finance leadership (payment hold) | High | Playbook, Phase 1: new "Notify immediately" step | â˜ |
-| 6 | Severity guide is ambiguous when two levels apply (finance user plus attacker MFA method: High or Critical?) | Medium | Playbook, Phase 1: severity guide now says the highest applicable level is used | â˜ |
-| 7 | Detection misses a delayed MFA registration (Carol's came 3 hours after her risky sign-in, outside the 1-hour window) | Medium | MFA registration detection, Tuning ideas: longer lookback for high-risk sign-ins | â˜ |
+| 1 | No step to count how many users received or clicked the phishing link | High | Playbook, Phase 3: new "Count who received and who clicked" steps | Yes |
+| 2 | No step to trace where the phishing link originated | Medium | Playbook, Phase 3: new "Trace where the link came from" steps | Yes |
+| 3 | Playbook assumes tools (message trace, real-time protection, log retention) that may not exist | Medium | Playbook: new "Prerequisites: confirm before an incident" table with fallbacks | Yes |
+| 4 | No target times for contacting the user and the other affected people | Medium | Playbook: new "Target response times" table | Yes |
+| 5 | No step to notify the security manager and finance leadership (payment hold) | High | Playbook, Phase 1: new "Notify immediately" step | Yes |
+| 6 | Severity guide is ambiguous when two levels apply (finance user plus attacker MFA method: High or Critical?) | Medium | Playbook, Phase 1: severity guide now says the highest applicable level is used | Yes |
+| 7 | Detection misses a delayed MFA registration (Carol's came 3 hours after her risky sign-in, outside the 1-hour window) | Medium | MFA registration detection, Tuning ideas: longer lookback for high-risk sign-ins | Yes |
 
 ---
 
