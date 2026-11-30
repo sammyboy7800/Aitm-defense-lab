@@ -47,8 +47,8 @@ Analyst reach Bob by phone, and ask him about the time of signing in. He said he
 | Question | Answer |
 |----------|--------|
 | Is this a true positive or a false positive? Why? | Yes it is a True positive. Because it waited for 20minute to sign-in with a new MFA and its a risky sign-in |
-| What severity do I assign, and why? | The severity is high and because bob credential that was stolen has the ability to approve payment which can cause the organization financial loss |
-| What do I record in the timeline first? | Bob credential has been compromised and we need to stop and disable his credential from being used by this bad actor (Security breach = stolen credential) |
+| What severity do I assign, and why? | Critical. The playbook's severity guide rates a compromised finance account as Critical, and Bob can approve payments, so a stolen session could lead to financial fraud. The confirmed MFA change alone would be High, so I use the highest applicable level. |
+| What do I record in the timeline first? | 10:00 - high-risk successful sign-in for bob@contoso.test from 192.0.2.99. 10:20 - new MFA method registered from the same IP. 10:25 - alert received from the MFA registration detection; status: investigating. 10:30 - Bob confirmed as finance team member with payment approval authority; severity set to Critical. |
 | Playbook steps used | Phase 1: Detect and triage (triage questions and severity guide) |
 | **Gap or unclear point in the playbook** | How many people are involved in clicking the shared document linked |
 
