@@ -92,7 +92,6 @@ SigninLogs
 
 ## 8. Testing plan
 
-## 8. Testing plan
 
 - [x] Run the query against synthetic sign-in data (see [tests/aitm-session-reuse-test.kql](tests/aitm-session-reuse-test.kql))
 - [x] Record results and screenshot to `evidence/`
