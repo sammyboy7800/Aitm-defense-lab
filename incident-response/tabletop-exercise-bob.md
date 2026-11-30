@@ -59,7 +59,7 @@ Analyst reach Bob by phone, and ask him about the time of signing in. He said he
 | What are my first three actions, in order? | First i will revoke bob sessions, remove the unknown new MFA method, reset his password and delete the inbox rule and forwarding. |
 | How do I decide whether to block the account? | I will block bob mailbox that is sending any word that contain "invoice" to an external address in his email,and confirm by verifying from him that he click a link from a share document. |
 | Who do I need to tell right away (user, manager, finance)? | I will tell my security manager, to tell finace leadership to stop any payment from those involved until investigation is completed and they will be notified |
-| Playbook steps used | Phase 2: Contain (revoke sessions, reset password, remove MFA methods, contact the user by a trusted channel). notification "was not covered at the time of the exercise."
+| Playbook steps used | Phase 2: Contain (revoke sessions, reset password, remove MFA methods, contact the user by a trusted channel). Notifying the security manager and finance leadership was not covered at the time of the exercise (see Gap 5) |
 | **Gap or unclear point in the playbook** | where do the share link document originated from? |
 
 ### Phase 3: Investigate scope
