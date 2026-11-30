@@ -7,7 +7,7 @@
 | **Data source** | `SigninLogs` (Microsoft Entra ID sign-in logs) |
 | **Severity** | Medium (raise to High if followed by MFA method changes or inbox rule creation) |
 | **MITRE ATT&CK** | [T1539 Steal Web Session Cookie](https://attack.mitre.org/techniques/T1539/), [T1557 Adversary-in-the-Middle](https://attack.mitre.org/techniques/T1557/), [T1078.004 Valid Accounts: Cloud Accounts](https://attack.mitre.org/techniques/T1078/004/) |
-| **Status** | Draft. Not yet tested against real or simulated data |
+| **Status** | Tested on synthetic data (Azure Data Explorer free cluster). Not yet validated against real sign-in data |
 
 ---
 
@@ -25,7 +25,7 @@ This rule flags successful sign-ins where a single session ID shows up from more
 // AiTM session reuse: one session seen from multiple IPs AND countries
 SigninLogs
 | where TimeGenerated > ago(1d)
-| where ResultType == 0                      // successful sign-ins only
+| where ResultType == "0"                    // successful sign-ins only
 | extend Country = tostring(LocationDetails.countryOrRegion)
 | summarize
     IPCount      = dcount(IPAddress),
@@ -92,10 +92,15 @@ SigninLogs
 
 ## 8. Testing plan
 
-- [x] Run the query against sample or lab sign-in data
-- [x] Record true positive and false positive results
-- [x] Add screenshots of the results to `/detections/evidence`
-- [X] Update **Status** above from "Draft" to "Tested"
+## 8. Testing plan
+
+- [x] Run the query against synthetic sign-in data (see [tests/aitm-session-reuse-test.kql](tests/aitm-session-reuse-test.kql))
+- [x] Record results and screenshot to `evidence/`
+- [x] Update **Status** to "Tested on synthetic data"
+
+**Result:** only `carol@contoso.test` (session `sess-003`) is flagged: the same session was used from two IP addresses in two countries (US and NL). Alice (normal use), Bob (IP change within one country), and Dave (a failed sign-in abroad) were correctly ignored.
+
+![Test result: only carol@contoso.test sess-003 is flagged](evidence/aitm-session-reuse-result.png)
 
 ---
 
