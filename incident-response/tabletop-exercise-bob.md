@@ -15,7 +15,7 @@
 
 ## 1. Objective
 
-Is to test whether the playbook gives enough direction to respond to a realistic AiTM compromise, and record the gaps found.
+"To test whether the playbook gives enough direction to respond to a realistic AiTM compromise, and to record the gaps found."
 
 ---
 
