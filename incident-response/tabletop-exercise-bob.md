@@ -78,7 +78,7 @@ Analyst reach Bob by phone, and ask him about the time of signing in. He said he
 | Question | Answer |
 |----------|--------|
 | What do I remove or clean up? | By deleting the inbox rule and forwarding, removing the attacker's MFA method and any app consents, purging the phishing email from all mailboxes, and blocking the domain at the email gateway, DNS, or web filter. |
-| How do I block the phishing domain? | Use security software real time protection if that was not available at that point in time |
+| How do I block the phishing domain? | Block the domain and URL at the email gateway, DNS filter, and web proxy; add a mail-flow rule to block the sender; and submit the URL to the security team's threat intelligence list. If none of these tools is available, ask the network or email administrator to apply the block. |
 | Playbook steps used | Phase 4: Eradicate (delete inbox rules and forwarding, remove OAuth consents, block the domain, purge the phishing email, confirm no attacker MFA methods remain) |
 | **Gap or unclear point in the playbook** | We do not know if security software real time protection was installed on the system or not? |
 
@@ -97,7 +97,7 @@ Analyst reach Bob by phone, and ask him about the time of signing in. He said he
 | Question | Answer |
 |----------|--------|
 | Which control would have prevented this? | Authentication is bound to the real website's domain, so it fails on a look-alike proxy page. |
-| Did the detections fire as expected? What would have been missed? | Yes, the aitm attack would have increase and further damages would not have been capture earlier. |
+| Did the detections fire as expected? What would have been missed? | Yes. The MFA registration detection fired for Bob (risky sign-in at 10:00, MFA method registered at 10:20). It would have missed a registration made more than an hour after the risky sign-in, as in Carol's test case, which is why I recommended a longer lookback. |
 | What would I change in training or hardening? | I would hardening my network with security software for real time automation and train my staff more on phishing technique observation |
 | Playbook steps used | Phase 6: Lessons learned. Root cause, time to detect and contain, detection review, and which hardening controls would have prevented this (see the hardening guide) |
 
