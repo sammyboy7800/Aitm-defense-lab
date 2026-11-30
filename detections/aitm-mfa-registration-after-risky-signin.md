@@ -63,6 +63,7 @@ RiskySignins
 - Raise severity when the registration IP matches the risky sign-in IP.
 - Add related audit operations, for example MFA method deleted or default method changed.
 - Adjust `lookback` (for example 30 minutes or 4 hours) based on observed behavior.
+- In synthetic testing, a user whose MFA method was registered 3 hours after a risky sign-in was missed by the 1-hour lookback. Consider a longer lookback (for example 4 to 24 hours) for high-risk sign-ins, and measure the extra false positives.
 
 7. Analyst response checklist
 
