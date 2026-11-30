@@ -59,7 +59,7 @@ Analyst reach Bob by phone, and ask him about the time of signing in. He said he
 | What are my first three actions, in order? | First i will revoke bob sessions, remove the unknown new MFA method, reset his password and delete the inbox rule and forwarding. |
 | How do I decide whether to block the account? | I will block bob mailbox that is sending any word that contain "invoice" to an external address in his email,and confirm by verifying from him that he click a link from a share document. |
 | Who do I need to tell right away (user, manager, finance)? | I will tell my security manager, to tell finace leadership to stop any payment from those involved until investigation is completed and they will be notified |
-| Playbook steps used | Phase 2: Contain (revoke sessions, reset password, remove MFA methods, contact the user by a trusted channel). Notifying the security manager and finance leadership is **not covered** by the playbook (see Gap 5) |
+| Playbook steps used | Phase 2: Contain (revoke sessions, reset password, remove MFA methods, contact the user by a trusted channel). notification "was not covered at the time of the exercise."
 | **Gap or unclear point in the playbook** | where do the share link document originated from? |
 
 ### Phase 3: Investigate scope
@@ -99,6 +99,7 @@ Analyst reach Bob by phone, and ask him about the time of signing in. He said he
 | Which control would have prevented this? | Authentication is bound to the real website's domain, so it fails on a look-alike proxy page. |
 | Did the detections fire as expected? What would have been missed? | Yes, the aitm attack would have increase and further damages would not have been capture earlier. |
 | What would I change in training or hardening? | I would hardening my network with security software for real time automation and train my staff more on phishing technique observation |
+| Playbook steps used | Phase 6: Lessons learned. Root cause, time to detect and contain, detection review, and which hardening controls would have prevented this (see the hardening guide) |
 
 ---
 
